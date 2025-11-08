@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Envelope + Letter (Open/Close on Click)</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="letter">
+                    <div class="text">
+                        <strong>Kepada Atikah Syahirah binti bujang.</strong>
+                        <p>
+                            Selamat hari jadi awak, semoga hari jadi awak ini membawa Kebahagian dan keberuntungan dalam hidup awak. semoga Allah SWT sentiasa memberkati awak dengan kesehatan, kekayaan dan kebahagiaan. Semoga Allah SWT sentiasa melindungi awak dari segala bahaya dan musibah. Aamiin. Terima kasih berikan saya peluang dalam mengenali awak. Semoga kita kekal menjadi yang kita sama sama harapkan. Aamiin. Akhir kata, Saya sentiasa ada untuk awak. Love You.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="heart"></div>
+        </div>
+        <button class="video-button hidden" id="videoButton">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5v14l11-7L8 5z" fill="currentColor"/>
+            </svg>
+            Tonton Video
+        </button>
+    </div>
+
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <span class="close-button" id="closeButton">&times;</span>
+            <video id="videoPlayer" controls>
+                <source src="tikah.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.querySelector('.envelope-wrapper');
+        const heart = document.querySelector('.heart');
+        const videoButton = document.getElementById('videoButton');
+        const videoModal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const closeButton = document.getElementById('closeButton');
+        
+        envelope.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('heart')) {
+                envelope.classList.toggle('flap');
+            }
+        });
+
+        heart.addEventListener('click', (e) => {
+            e.stopPropagation();
+            envelope.classList.add('flap');
+            videoButton.classList.remove('hidden');
+            videoButton.classList.add('show');
+        });
+
+        videoButton.addEventListener('click', () => {
+            videoModal.classList.add('show');
+            videoPlayer.play();
+        });
+
+        closeButton.addEventListener('click', () => {
+            videoModal.classList.remove('show');
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+        });
+
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('show');
+                videoPlayer.pause();
+                videoPlayer.currentTime = 0;
+            }
+        });
+    </script>
+</body>
+</html>
